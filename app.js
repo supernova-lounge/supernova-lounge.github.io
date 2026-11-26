@@ -8,7 +8,7 @@
 
   /* Линейные иллюстрации разделов */
   const ART = {
-    hookah: '<ellipse class="o" cx="32" cy="36" rx="28" ry="8" transform="rotate(-18 32 36)"/><path d="M20 58C10 46 36 42 28 30S42 16 38 5"/><path d="M26 58C17 47 40 43 33 32S46 19 43 8" opacity=".45"/><circle class="p" cx="56" cy="28" r="1.8"/>',
+    signature: '<path d="M32 8C33.4 25 39 30.6 56 32 39 33.4 33.4 39 32 56 30.6 39 25 33.4 8 32 25 30.6 30.6 25 32 8z"/><ellipse class="o" cx="32" cy="32" rx="28" ry="9" transform="rotate(-18 32 32)"/><circle class="p" cx="54" cy="16" r="1.8"/><circle class="p" cx="12" cy="48" r="1.4"/>',
     tea: '<path d="M10 54C10 28 27 11 54 9 54 37 37 54 10 54z"/><path d="M10 54 42 22"/><path d="M22 42l7 1M28 35l8 1M32 29l7 1" opacity=".55"/><path class="o" d="M52 16v6M49 19h6"/><circle class="p" cx="52" cy="48" r="1.6"/>',
     bar: '<path d="M14 10h36L32 34z"/><path d="M32 34v19M21 56h22"/><ellipse class="o" cx="32" cy="24" rx="28" ry="6.5" transform="rotate(-14 32 24)"/><circle class="p" cx="54" cy="17" r="1.8"/>',
     kitchen: '<circle cx="32" cy="32" r="26"/><circle cx="32" cy="32" r="17" opacity=".6"/><circle cx="32" cy="32" r="8"/><circle class="p" cx="50.4" cy="13.6" r="2"/><circle class="p" cx="20" cy="44" r="1.5"/><path class="o" d="M32 3v5M32 56v5M3 32h5M56 32h5" opacity=".7"/>'
@@ -135,7 +135,7 @@
   $("#happyLive").hidden = !happy;
   const promos = [
     ...(isNov ? ["−15% на любой счёт весь ноябрь"] : []),
-    "Горячий напиток в подарок к кальяну с 12:00 до 17:00",
+    "Горячий напиток в подарок с 12:00 до 17:00",
     "Вс — Чт 12:00 — 00:00",
     "Пт — Сб 12:00 — 02:00",
   ];
