@@ -9,6 +9,7 @@
   /* Линейные иллюстрации разделов */
   const ART = {
     signature: '<path d="M32 8C33.4 25 39 30.6 56 32 39 33.4 33.4 39 32 56 30.6 39 25 33.4 8 32 25 30.6 30.6 25 32 8z"/><ellipse class="o" cx="32" cy="32" rx="28" ry="9" transform="rotate(-18 32 32)"/><circle class="p" cx="54" cy="16" r="1.8"/><circle class="p" cx="12" cy="48" r="1.4"/>',
+    games: '<path d="M18 22h28c7 0 11 5 12 12l2 12c1 6-5 10-10 6l-7-7H21l-7 7c-5 4-11 0-10-6l2-12c1-7 5-12 12-12z"/><path d="M18 33v8M14 37h8" opacity=".8"/><circle class="p" cx="45" cy="34" r="2"/><circle class="p" cx="50" cy="39" r="2"/><path class="o" d="M26 22c0-6 4-10 10-12M52 10l1.5 3 3 1.5-3 1.5-1.5 3-1.5-3-3-1.5 3-1.5z"/>',
     tea: '<path d="M10 54C10 28 27 11 54 9 54 37 37 54 10 54z"/><path d="M10 54 42 22"/><path d="M22 42l7 1M28 35l8 1M32 29l7 1" opacity=".55"/><path class="o" d="M52 16v6M49 19h6"/><circle class="p" cx="52" cy="48" r="1.6"/>',
     bar: '<path d="M14 10h36L32 34z"/><path d="M32 34v19M21 56h22"/><ellipse class="o" cx="32" cy="24" rx="28" ry="6.5" transform="rotate(-14 32 24)"/><circle class="p" cx="54" cy="17" r="1.8"/>',
     kitchen: '<circle cx="32" cy="32" r="26"/><circle cx="32" cy="32" r="17" opacity=".6"/><circle cx="32" cy="32" r="8"/><circle class="p" cx="50.4" cy="13.6" r="2"/><circle class="p" cx="20" cy="44" r="1.5"/><path class="o" d="M32 3v5M32 56v5M3 32h5M56 32h5" opacity=".7"/>'
@@ -28,7 +29,15 @@
     const [name, desc, price] = it;
     return `<li class="sig"><span class="sig-n">${pad(n)}</span>${spark("sig-spark")}<h4 class="sig-name">${esc(name)}</h4><p class="sig-desc">${esc(desc)}</p><p class="sig-price">${rub(price)}<small>₽</small></p></li>`;
   }
+  function game(it) {
+    const prices = it.prices.map(([label, price]) =>
+      `<li><span>${esc(label)}</span><span class="leader"></span><b>${rub(price)}<small>₽</small></b></li>`).join("");
+    return `<li class="game"><div class="game-pic"><img src="${esc(it.img)}" alt="${esc(it.name)}" width="1200" height="750" loading="lazy" decoding="async"></div>`
+      + `<div class="game-body">${spark("sig-spark")}<h4 class="game-name">${esc(it.name)}</h4>`
+      + `${it.desc ? `<p class="game-desc">${esc(it.desc)}</p>` : ""}<ul class="game-prices">${prices}</ul></div></li>`;
+  }
   function sub(s) {
+    if (s.games) return `<section class="sub is-games"><ul class="games">${s.items.map(game).join("")}</ul></section>`;
     const body = s.signature
       ? `<ul class="sigs${s.items.length === 1 ? " one" : ""}">${s.items.map((it, i) => sig(it, i + 1)).join("")}</ul>`
       : `<ul class="items">${s.items.map((it, i) => row(it, i + 1)).join("")}</ul>`;
@@ -42,7 +51,7 @@
       const subs = c.subs.map(s => {
         if (!term) return s;
         const hitAll = norm(c.name).includes(term) || norm(s.name).includes(term);
-        const items = hitAll ? s.items : s.items.filter(it => norm(it[0]).includes(term) || norm(it[1]).includes(term));
+        const items = hitAll ? s.items : s.items.filter(it => (Array.isArray(it) ? [it[0], it[1]] : [it.name, it.desc || ""]).some(t => norm(t).includes(term)));
         return { ...s, items };
       }).filter(s => s.items.length);
       if (!subs.length) return "";

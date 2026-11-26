@@ -255,6 +255,27 @@ h1, h2, h3, h4, p { margin: 0; }
 .sig-desc { grid-area: desc; align-self: end; font: italic 400 17px/1.3 var(--serif); color: var(--muted); }
 .sig-price { grid-area: price; align-self: end; font-size: 24px; font-weight: 300; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
+/* игры: карточки с картинкой */
+.games { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 14px; }
+.game {
+  position: relative; overflow: hidden; border-radius: 22px;
+  background: radial-gradient(120% 90% at 100% 0%, rgba(106, 53, 242, .3), transparent 60%), var(--ink-2);
+  border: 1px solid rgba(156, 125, 255, .24);
+}
+.game-pic { position: relative; aspect-ratio: 16 / 10; overflow: hidden; }
+.game-pic img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2, .7, .2, 1); }
+.game-pic::after { content: ""; position: absolute; inset: auto 0 0; height: 42%; background: linear-gradient(transparent, var(--ink-2)); }
+.game:hover .game-pic img { transform: scale(1.04); }
+.game-body { position: relative; padding: 4px 20px 20px; margin-top: -26px; }
+.game-body .sig-spark { top: 30px; }
+.game-name { font-size: 28px; font-weight: 300; line-height: 1.1; letter-spacing: -.02em; }
+.game-desc { margin-top: 6px; font: italic 400 17px/1.3 var(--serif); color: var(--muted); }
+.game-prices { list-style: none; margin: 14px 0 0; padding: 0; }
+.game-prices li { display: flex; align-items: baseline; gap: 10px; padding: 9px 0; border-top: 1px dashed var(--line); font-size: 18px; }
+.game-prices li span:first-child { color: var(--text); }
+.game-prices b { font-weight: 400; font-size: 22px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.game-prices small { font-size: .62em; margin-left: 3px; color: var(--violet); font-weight: 500; }
+
 .empty { max-width: var(--maxw); margin: 0 auto; padding: 40px var(--gut) 80px; font: italic 400 20px var(--serif); color: var(--muted); text-align: center; }
 .empty[hidden] { display: none; }
 body.searching .cat { padding-top: 32px; }
@@ -292,6 +313,7 @@ body.searching .cat { padding-top: 32px; }
   .offer-big { font-size: 112px; }
   .planet { right: 6%; top: 70px; width: 200px; }
   .sigs { grid-template-columns: repeat(3, 1fr); }
+  .games { grid-template-columns: repeat(2, 1fr); gap: 16px; }
   .sig { grid-template-areas: "n" "name" "desc" "price"; grid-template-columns: 1fr; }
   .sig-price { margin-top: 18px; }
   .foot { grid-template-columns: 1fr 1fr; align-items: start; }
