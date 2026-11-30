@@ -137,13 +137,9 @@
 
   /* ---------- Акции ---------- */
   const now = new Date();
-  const isNov = now.getMonth() === 10;
   const happy = now.getHours() >= 12 && now.getHours() < 17;
-  $("#offerNov").hidden = !isNov;
-  if (!isNov) document.querySelector(".offers").classList.add("single");
   $("#happyLive").hidden = !happy;
   const promos = [
-    ...(isNov ? ["−15% на любой счёт весь ноябрь"] : []),
     "Горячий напиток в подарок с 12:00 до 17:00",
     "Вс — Чт 12:00 — 00:00",
     "Пт — Сб 12:00 — 02:00",

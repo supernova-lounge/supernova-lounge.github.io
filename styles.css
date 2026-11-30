@@ -147,10 +147,11 @@ h1, h2, h3, h4, p { margin: 0; }
 .offer-title em { font: italic 500 1.12em var(--serif); color: var(--violet-hi); }
 .offer-alt .offer-text { margin-top: 4px; color: var(--muted); }
 .offer-live {
-  position: absolute; right: 18px; top: 18px; padding: 5px 10px; border-radius: 100px;
+  display: inline-block; margin-top: 14px; padding: 5px 10px; border-radius: 100px;
   font-size: 11px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase;
   color: #5BE3A4; background: rgba(91, 227, 164, .1);
 }
+@media (min-width: 700px) { .offer-live { position: absolute; right: 18px; top: 18px; margin: 0; } }
 .offer-live[hidden] { display: none; }
 
 /* ================= NAV BAR ================= */
@@ -359,3 +360,18 @@ body.searching .cat { padding-top: 32px; }
 .fc-row { display: flex; flex-direction: column; gap: 2px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 26px; font-weight: 400; line-height: 1.2; text-decoration: none; color: var(--text); }
 .fc-row span { font-size: 13px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 .fc-row:hover { color: var(--violet-hi); }
+
+/* кнопки мессенджеров */
+.msg { margin-top: 12px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.msg-btn {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 10px 22px 10px 16px; border-radius: 100px;
+  color: #fff; text-decoration: none; font-size: 19px; font-weight: 500; letter-spacing: .01em;
+  transition: transform .15s ease, filter .15s ease;
+}
+.msg-btn svg { width: 26px; height: 26px; flex: none; fill: #fff; }
+.msg-btn svg .o { fill: none; stroke: #fff; stroke-width: 1.8; stroke-linejoin: round; }
+.msg-btn.wa { background: #1FAF55; box-shadow: 0 6px 22px rgba(31, 175, 85, .28); }
+.msg-btn.tg { background: #229ED9; box-shadow: 0 6px 22px rgba(34, 158, 217, .28); }
+.msg-btn:hover { filter: brightness(1.08); }
+.msg-btn:active { transform: scale(.97); }
+.msg-foot { justify-content: flex-start; margin-top: 18px; }
