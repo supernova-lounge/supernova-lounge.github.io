@@ -372,6 +372,8 @@ body.searching .cat { padding-top: 32px; }
 .msg-btn svg .o { fill: none; stroke: #fff; stroke-width: 1.8; stroke-linejoin: round; }
 .msg-btn.wa { background: #1FAF55; box-shadow: 0 6px 22px rgba(31, 175, 85, .28); }
 .msg-btn.tg { background: #229ED9; box-shadow: 0 6px 22px rgba(34, 158, 217, .28); }
+.msg-btn.ig { background: linear-gradient(45deg, #F9A23B 0%, #E1306C 45%, #A136D6 100%); box-shadow: 0 6px 22px rgba(225, 48, 108, .28); }
 .msg-btn:hover { filter: brightness(1.08); }
 .msg-btn:active { transform: scale(.97); }
 .msg-foot { justify-content: flex-start; margin-top: 18px; }
+.ig-note { margin-top: 10px; font-size: 12px; line-height: 1.4; color: var(--dim); }
