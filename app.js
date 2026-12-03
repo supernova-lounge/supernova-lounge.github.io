@@ -137,10 +137,10 @@
 
   /* ---------- Акции ---------- */
   const now = new Date();
-  const happy = now.getHours() >= 12 && now.getHours() < 17;
+  const happy = now.getHours() >= 12 && now.getHours() < 16;
   $("#happyLive").hidden = !happy;
   const promos = [
-    "Горячий напиток в подарок с 12:00 до 17:00",
+    "−15% на горячие напитки и еду с 12:00 до 16:00",
     "Вс — Чт 12:00 — 00:00",
     "Пт — Сб 12:00 — 02:00",
   ];
